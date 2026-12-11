@@ -21,9 +21,13 @@ public class ChessMatch {
 		}
 		return mat;
 	}
+	private void placeNewPlace(char column, int row, ChessPiece piece) {
+		board.placePiece(piece, new ChessPosition(column, row).toPosition());
+	}
+	
 	public void initialSetUp() {
-		board.placePiece(new Rook(board, Color.BLACK), new Position(2, 1));
-		board.placePiece(new King(board, Color.WHITE), new Position(0, 4));
-		board.placePiece(new King(board, Color.BLACK), new Position(7, 4));
+		placeNewPlace('b', 6, new Rook(board, Color.BLACK));
+		placeNewPlace('e', 8, new King(board, Color.WHITE));
+		placeNewPlace('e', 1,new King(board, Color.BLACK));
 	}
 }
