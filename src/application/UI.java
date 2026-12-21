@@ -56,9 +56,15 @@ public class UI {
 		printCapturedPieces(captured);
 		System.out.println();
 		System.out.println("Turn: " + chessMatch.getTurn());
+		if(!chessMatch.getCheckMatch()) {
 		System.out.println("Waiting player: " + chessMatch.getCurrentPlayer());
 		if(chessMatch.getCheck()) {
 			System.out.println("CHECK!");
+			}
+		}
+		else {
+			System.out.println("CHESSMATE!");
+			System.out.println("WINNER PLAYER: " + chessMatch.getCurrentPlayer());
 		}
 	}
 	
